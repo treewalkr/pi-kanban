@@ -69,6 +69,11 @@
     } else if (action.type === "lane-move") {
       const i = board.lanes.findIndex((l) => l.id === action.laneId);
       if (i >= 0) void board.moveLane(action.laneId, i + action.dir);
+    } else if (action.type === "lane-edit") {
+      if (board.view === "list") board.view = "board";
+      board.setLaneCollapsed(action.laneId, false);
+      await tick();
+      board.laneEdit = { laneId: action.laneId, field: action.field };
     } else {
       board.setLaneCollapsed("archive", !action.open);
     }

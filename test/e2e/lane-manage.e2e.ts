@@ -145,7 +145,9 @@ test("board: eye toggle reveals an empty lane under a project filter and persist
   await page.waitForSelector("main.board");
   await expect(page.locator("section.lane[data-lane='emptylane']")).toHaveCount(0); // hidden by the filter
 
+  await page.click(".tag-filter > button");
   await page.click("[aria-label='show empty lanes']");
+  await page.keyboard.press("Escape");
   await expect(page.locator("section.lane[data-lane='emptylane']")).toBeVisible();
 
   // persists across reload
@@ -154,6 +156,8 @@ test("board: eye toggle reveals an empty lane under a project filter and persist
   await expect(page.locator("section.lane[data-lane='emptylane']")).toBeVisible();
 
   // toggle off → hidden again
+  await page.click(".tag-filter > button");
   await page.click("[aria-label='show empty lanes']");
+  await page.keyboard.press("Escape");
   await expect(page.locator("section.lane[data-lane='emptylane']")).toHaveCount(0);
 });

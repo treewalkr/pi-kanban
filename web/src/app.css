@@ -321,9 +321,9 @@ button {
   height: 14px;
   padding: 0 4px;
   border-radius: 7px;
-  background: #d6a84b;
+  background: var(--warn);
   color: #111;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   font-family: var(--font-mono);
 }
@@ -364,7 +364,7 @@ button {
 
 .files-title {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -389,7 +389,7 @@ button {
   border-radius: 3px;
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   transition: color 0.1s, background 0.1s;
 }
 
@@ -409,7 +409,7 @@ button {
 }
 
 .files-changes-badge {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   padding: 0 3px;
   border-radius: 8px;
@@ -503,7 +503,7 @@ button {
 }
 
 .files-changes-additions {
-  color: #4ade80;
+  color: var(--ok);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -618,12 +618,12 @@ button {
 }
 
 .git-badge.M {
-  color: #d6a84b;
+  color: var(--warn);
 }
 
 .git-badge.A,
 .git-badge.U {
-  color: #4ade80;
+  color: var(--ok);
 }
 
 .git-badge.D {
@@ -631,7 +631,7 @@ button {
 }
 
 .git-badge.R {
-  color: #60a5fa;
+  color: var(--accent);
 }
 
 .git-dot {
@@ -639,7 +639,7 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #f59e0b;
+  background-color: var(--warn);
   margin-right: 3px;
 }
 
@@ -673,7 +673,7 @@ button {
 .queue-group {
   padding: 12px 14px 4px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -902,7 +902,7 @@ button {
 .branch-note {
   flex-shrink: 0;
   color: var(--text-dim);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .branch-chevron {
@@ -1021,7 +1021,7 @@ button {
   align-items: center;
   gap: 3px;
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-dim);
 }
 
@@ -1203,13 +1203,6 @@ button {
      wedging into row 1 and re-wrapping the header (board-collapse AC2) */
   .stale-chip {
     order: 4;
-  }
-
-  /* the eye toggle sits out the phone header: the chips row is already at its
-     wrap threshold (stale chip + tags join mid-development and re-wrap), and
-     its persisted state still applies to visibleLanes (board-collapse AC2) */
-  .top .chips button[aria-label="show empty lanes"] {
-    display: none;
   }
 
   /* task count lives in the sidebar and lane headers at phone widths */
@@ -1596,14 +1589,14 @@ button:focus-visible {
   background: var(--bg-subtle);
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 17px;
 }
 
 .count.over {
-  color: #d29922;
-  border-color: color-mix(in srgb, #d29922 40%, var(--border));
-  background: color-mix(in srgb, #d29922 8%, var(--bg-subtle));
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--border));
+  background: color-mix(in srgb, var(--warn) 8%, var(--bg-subtle));
 }
 
 .lane-dwell {
@@ -1613,7 +1606,7 @@ button:focus-visible {
   background: var(--bg-subtle);
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 17px;
   white-space: nowrap;
 }
@@ -1653,6 +1646,45 @@ button:focus-visible {
 }
 
 .lane-tools button.danger:hover {
+  color: var(--error);
+}
+
+/* the ⋯ menu hangs off its button, not the full lane header; stays visible while open */
+.lane-tools .lane-menu .dropdown {
+  left: auto;
+  right: 0;
+  min-width: 150px;
+}
+
+.lane-tools:has(.lane-menu [aria-expanded="true"]) {
+  opacity: 1;
+}
+
+.lane-tools .lane-menu .picker-row {
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 6px 10px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: left;
+}
+
+.lane-tools .lane-menu .picker-row:last-child {
+  border-bottom: none;
+}
+
+.lane-tools .lane-menu .picker-row:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.lane-tools .lane-menu .picker-row.danger:hover {
   color: var(--error);
 }
 
@@ -1816,7 +1848,7 @@ body.drag-live {
 .id,
 .age {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--text-dim);
 }
 
@@ -1850,7 +1882,7 @@ body.drag-live {
   background: var(--bg-subtle);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 16px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1868,7 +1900,7 @@ body.drag-live {
   background: var(--bg-subtle);
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 16px;
   white-space: nowrap;
 }
@@ -1918,7 +1950,7 @@ body.drag-live {
   background: var(--bg-subtle);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 16px;
   white-space: nowrap;
 }
@@ -1938,7 +1970,7 @@ body.drag-live {
   background: var(--bg-subtle);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 16px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1964,7 +1996,7 @@ body.drag-live {
   background: var(--bg-subtle);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 16px;
   padding: 0 7px;
   cursor: pointer;
@@ -2125,7 +2157,7 @@ body.drag-live {
   flex: none;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -2348,7 +2380,7 @@ body.drag-live {
 .tp-bar .tp-date {
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -3358,8 +3390,8 @@ body.drag-live {
 }
 
 .chip.waiting-question {
-  color: #d29922;
-  border-color: color-mix(in srgb, #d29922 40%, var(--border));
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--border));
 }
 
 .chip.waiting-dead {
@@ -3402,8 +3434,8 @@ button.chip.prio-chip:hover {
 }
 
 .chip.blocked {
-  color: #d29922;
-  border-color: color-mix(in srgb, #d29922 40%, var(--border));
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--border));
 }
 
 .chip.ws {
@@ -3442,8 +3474,8 @@ a.dep-chip.gh-link .gh-state {
 }
 
 .chip.tag {
-  color: #bc8cff;
-  border-color: color-mix(in srgb, #bc8cff 40%, var(--border));
+  color: var(--lane-3);
+  border-color: color-mix(in srgb, var(--lane-3) 40%, var(--border));
 }
 
 /* header tag filter — one compact summary button opening a popover of tag chips */
@@ -3567,8 +3599,8 @@ a.dep-chip.gh-link .gh-state {
 
 /* tag chips inside the menu — same hue as card tag chips, active state via .chips button.active */
 .chips button.tag {
-  color: #bc8cff;
-  border-color: color-mix(in srgb, #bc8cff 35%, var(--border));
+  color: var(--lane-3);
+  border-color: color-mix(in srgb, var(--lane-3) 35%, var(--border));
 }
 
 .tag-menu button.tag-clear {
@@ -3603,7 +3635,7 @@ a.dep-chip.gh-link .gh-state {
 }
 
 .dep-k.stuck {
-  color: #d29922;
+  color: var(--warn);
 }
 
 .dep-chip {
@@ -3629,7 +3661,7 @@ a.dep-chip.gh-link .gh-state {
 .dep-chip .id {
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .dep-chip .t {
@@ -3741,7 +3773,7 @@ a.dep-chip.gh-link .gh-state {
 .dep-option .id {
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .dep-option .t {
@@ -3753,7 +3785,7 @@ a.dep-chip.gh-link .gh-state {
 .dep-option .crumb {
   margin-left: auto;
   color: var(--text-dim);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -4121,7 +4153,7 @@ a.dep-chip.gh-link .gh-state {
 .overlay.project-add .pp-git {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-dim);
   padding: 1px 5px;
   border-radius: var(--radius-small);
@@ -4603,8 +4635,8 @@ a.dep-chip.gh-link .gh-state {
 }
 
 .viewer-diff-line.add {
-  background: rgba(0, 200, 80, 0.12);
-  border-left-color: #4ade80;
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  border-left-color: var(--ok);
 }
 
 .viewer-diff-line.del {
@@ -4621,7 +4653,7 @@ a.dep-chip.gh-link .gh-state {
 }
 
 .viewer-diff-line.add .viewer-diff-prefix {
-  color: #4ade80;
+  color: var(--ok);
   font-weight: bold;
 }
 
@@ -4694,7 +4726,7 @@ a.dep-chip.gh-link .gh-state {
   padding: 8px 11px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   user-select: none;
@@ -4820,7 +4852,7 @@ a.dep-chip.gh-link .gh-state {
   gap: 3px;
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .detail-meta .k {
@@ -4876,7 +4908,7 @@ a.dep-chip.gh-link .gh-state {
   gap: 8px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   margin-bottom: 4px;
 }
@@ -4893,7 +4925,7 @@ a.dep-chip.gh-link .gh-state {
   background: transparent;
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   transition: background 0.12s, color 0.12s;
 }
 
@@ -4984,7 +5016,7 @@ a.dep-chip.gh-link .gh-state {
   gap: 6px;
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .comment-meta .author {
@@ -4996,16 +5028,16 @@ a.dep-chip.gh-link .gh-state {
   padding: 0 6px;
   border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
   border-radius: 999px;
-  font-size: 9.5px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
 .comment-meta .kind.review {
-  color: #d29922;
+  color: var(--warn);
 }
 
 .comment-meta .kind.handoff {
-  color: #bc8cff;
+  color: var(--lane-3);
 }
 
 .comment-meta .kind.approval {
@@ -5017,7 +5049,7 @@ a.dep-chip.gh-link .gh-state {
 }
 
 .comment-meta .kind.question {
-  color: #d29922;
+  color: var(--warn);
 }
 
 .editor-actions .approve {
@@ -5791,7 +5823,7 @@ a.dep-chip.gh-link .gh-state {
   min-height: 18px;
   padding: 0 16px 4px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--text-dim);
 }
 
@@ -6068,7 +6100,7 @@ a.dep-chip.gh-link .gh-state {
 .chat-select-group {
   padding: 6px 12px 4px;
   color: var(--text-dim);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -6334,4 +6366,175 @@ a.dep-chip.gh-link .gh-state {
   font-size: 11px;
   white-space: pre;
   overflow-x: auto;
+}
+
+/* ---------- focus restore ----------
+   these controls drop the browser outline for their own look; keyboard focus
+   (focus-visible only) gets the accent ring back so no stop is invisible */
+.files-search-input:focus-visible,
+.picker-filter input:focus-visible,
+.chat-select-filter input:focus-visible,
+.palette-input:focus-visible,
+.dep-add input:focus-visible,
+.add-lane input:focus-visible,
+.archive-days:focus-visible,
+.search:focus-visible,
+.settings-form select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.settings-tab:focus-visible,
+.overlay.project-add .pp-row:focus-visible,
+.overlay.project-add .pp-path:focus-visible,
+.sidebar-resize:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- touch targets ----------
+   DESIGN.md asks 44px under 640px. Sidebar, settings and add-card controls grow
+   for real. The phone header is geometry-locked (48wdj, swk5g AC2), so its
+   controls keep their drawn size and gain an invisible hit-area instead. */
+@media (max-width: 640px), (pointer: coarse) {
+  .side-btn,
+  .side-btn.icon,
+  .foot-btn,
+  .settings-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .add-card,
+  .seg-option {
+    min-height: 40px;
+  }
+
+  .theme-toggle,
+  .sidebar-toggle,
+  .view-toggle button,
+  .chips button,
+  .lane-tools button {
+    position: relative;
+  }
+
+  .theme-toggle::after,
+  .sidebar-toggle::after,
+  .view-toggle button::after,
+  .chips button::after,
+  .lane-tools button::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+
+  .search {
+    font-size: 16px; /* stops iOS focus zoom */
+  }
+}
+
+/* filters popover: groups separated by a hairline, stacked, one clear action */
+.tag-menu .filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.tag-menu .filter-group + .filter-group,
+.tag-menu .filter-group + .tag-clear {
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+/* rarely-touched settings fold behind one disclosure (same voice as the engine "advanced" row) */
+.settings-advanced > summary {
+  width: fit-content;
+  margin: 4px 0 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  list-style: none;
+}
+
+.settings-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-advanced > summary::before {
+  content: "▸ ";
+}
+
+.settings-advanced[open] > summary::before {
+  content: "▾ ";
+}
+
+.settings-advanced > summary:hover {
+  color: var(--text);
+}
+
+.settings-advanced > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-small);
+}
+
+/* ---------- loading + empty states ---------- */
+
+.lane-empty {
+  margin: 0;
+  padding: 10px 8px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.skeleton-board {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+.skeleton-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 292px;
+  max-width: 30vw;
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--bg-panel);
+}
+
+.skeleton-bar {
+  height: 34px;
+  border-radius: var(--radius-control);
+  background: var(--bg-hover);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-bar.head {
+  width: 40%;
+  height: 12px;
+}
+
+.skeleton-bar.short {
+  width: 70%;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bar {
+    animation: none;
+  }
 }

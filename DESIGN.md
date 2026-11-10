@@ -163,7 +163,7 @@ Dark grays stepped one from another; the accent is a pastel blue that reads as "
 - **Title** (600, 13px, 1.35): card titles in detail views, section headings, column headers.
 - **Body** (400, 14px, 1.45): base body size; most board text is this or smaller.
 - **Meta** (400, 11px mono, 1.4): card ids, lane chips, counts, timestamps, paths, version strings. Uppercase only for column headers, never for data.
-- **Small** (400, 10–12px): chips and dense rows; never below 10px.
+- **Small** (400, 11–12px): chips and dense rows; never below 11px.
 
 ### Named Rules
 **The Mono-Meta Rule.** If a string would be typed into a terminal (id, path, sha, command, count), it renders in mono at meta size. If a human wrote it as prose, it's sans.

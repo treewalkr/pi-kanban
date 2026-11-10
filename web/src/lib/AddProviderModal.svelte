@@ -157,7 +157,7 @@
     margin-top: 2px;
     color: var(--text-dim);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -193,7 +193,7 @@
     flex: none;
     color: var(--text-dim);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .add-provider-hint {

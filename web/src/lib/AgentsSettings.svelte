@@ -38,6 +38,10 @@
 
   let role = $state<SettingsRole>("reviewer");
   let form = $state<AgentForm>(toForm(agents.configs.reviewer));
+  /** the rarely-touched knobs stay folded unless this actor already sets one */
+  let advancedSet = $derived(
+    form.timeoutMin !== "" || form.skills.length > 0 || form.context !== "" || form.tools !== "" || form.extraArgs !== "",
+  );
 
   // ---- lane workflow scope (card 3n96c): the agents panel is organized by lane ----
   // workflow lanes = every lane except the fixed parking lots; "board" holds the utility roles
@@ -495,6 +499,8 @@
     </div>
   </section>
 
+  <details class="settings-advanced" open={advancedSet}>
+    <summary>advanced · timeout, skills, context &amp; tools, extra flags{advancedSet ? " · customized" : ""}</summary>
   <section class="settings-general-section">
     <h3 class="settings-general-heading">Timeout</h3>
     <p class="settings-general-description">The total run cap. A session is killed when its output is silent for 10 min (stall) or at the cap — whichever comes first.</p>
@@ -546,6 +552,8 @@
       </label>
     </div>
   </section>
+
+  </details>
 
   <section class="settings-general-section">
     <h3 class="settings-general-heading">Lane workers</h3>

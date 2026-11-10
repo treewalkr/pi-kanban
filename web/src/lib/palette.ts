@@ -8,6 +8,7 @@ export type PaletteAction =
   | { type: "project"; name: string } // "" = all projects
   | { type: "lane-go"; laneId: string }
   | { type: "lane-move"; laneId: string; dir: -1 | 1 }
+  | { type: "lane-edit"; laneId: string; field: "name" | "limit" }
   | { type: "archive-toggle"; open: boolean };
 
 export interface PaletteItem {
@@ -103,6 +104,19 @@ export function paletteItems(input: PaletteInput): PaletteItem[] {
           action: { type: "lane-move", laneId: lane.id, dir: 1 },
           detail: "lane",
         });
+      // edit verbs surface only when asked for, so a bare lane name stays uncluttered
+      if (!blank && lane.id !== "archive" && /\b(rename|limit|wip)/i.test(query)) {
+        candidates.push({
+          label: `rename ${lane.name}`,
+          action: { type: "lane-edit", laneId: lane.id, field: "name" },
+          detail: "lane",
+        });
+        candidates.push({
+          label: `set WIP limit for ${lane.name}`,
+          action: { type: "lane-edit", laneId: lane.id, field: "limit" },
+          detail: "lane",
+        });
+      }
       if (lane.id === "archive")
         candidates.push({
           label: archiveCollapsed ? "expand archive" : "collapse archive",
@@ -116,6 +130,7 @@ export function paletteItems(input: PaletteInput): PaletteItem[] {
         let key: string;
         if (a.type === "lane-go") key = `lane:go:${a.laneId}`;
         else if (a.type === "lane-move") key = `lane:move:${a.laneId}:${a.dir}`;
+        else if (a.type === "lane-edit") key = `lane:edit:${a.laneId}:${a.field}`;
         else if (a.type === "archive-toggle") key = `lane:archive:${a.open}`;
         else continue; // jump/project never appear in lane candidates
         out.push({
