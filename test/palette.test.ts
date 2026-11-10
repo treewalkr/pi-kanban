@@ -292,3 +292,14 @@ describe("palette wiring (AC1)", () => {
     for (const s of sections) expect(s).toContain("data-lane={lane.id}");
   });
 });
+
+describe("lane edit verbs", () => {
+  test("rename / WIP limit appear only when asked for", () => {
+    const lanes = [lane({ id: "l1", name: "Review" })];
+    expect(paletteItems(input({ lanes, query: "review" })).some((i) => i.action.type === "lane-edit")).toBe(false);
+    const labels = paletteItems(input({ lanes, query: "rename review" })).map((i) => i.label);
+    expect(labels).toContain("rename Review");
+    const limit = paletteItems(input({ lanes, query: "set wip" })).map((i) => i.label);
+    expect(limit).toContain("set WIP limit for Review");
+  });
+});

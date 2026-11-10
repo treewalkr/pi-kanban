@@ -1,5 +1,7 @@
 <script lang="ts">
   import { flip } from "svelte/animate";
+  import { Ellipsis } from "@lucide/svelte";
+  import Dropdown from "./Dropdown.svelte";
   import type { Lane } from "../../../src/db";
   import { board } from "./board.svelte";
   import { agents } from "./agents.svelte";
@@ -17,6 +19,31 @@
   let renameValue = $state("");
   let editingLimit = $state(false);
   let limitValue = $state("");
+  let menuOpen = $state(false);
+
+  function startRename() {
+    renameValue = lane.name;
+    renaming = true;
+  }
+
+  function startLimit() {
+    limitValue = lane.wipLimit === null ? "" : String(lane.wipLimit);
+    editingLimit = true;
+  }
+
+  // palette hand-off: "rename X" / "set WIP limit for X" land here
+  $effect(() => {
+    const req = board.laneEdit;
+    if (!req || req.laneId !== lane.id) return;
+    board.laneEdit = null;
+    if (req.field === "name") startRename();
+    else startLimit();
+  });
+
+  function focusSelect(node: HTMLInputElement) {
+    node.focus();
+    node.select();
+  }
 
   let count = $derived(
     board.projectFilter !== "" ? board.visibleTasks(lane.id).length : board.laneCount(lane.id),
@@ -91,6 +118,8 @@
       {#if renaming}
         <input
           class="rename"
+          aria-label="rename {lane.name}"
+          use:focusSelect
           bind:value={renameValue}
           onblur={commitRename}
           onkeydown={(e) => {
@@ -99,7 +128,7 @@
           }}
         />
       {:else}
-        <h2 title="{lane.description} (double-click to rename)" ondblclick={() => { renameValue = lane.name; renaming = true; }}>
+        <h2 title="{lane.description} (double-click or ⋯ menu to rename)" ondblclick={startRename}>
           {lane.name}
         </h2>
       {/if}
@@ -116,15 +145,11 @@
         />
       {:else}
         <span
-          role="button"
-          tabindex="-1"
           class="count"
           class:over={lane.wipLimit !== null && count > lane.wipLimit}
-          title="WIP limit — double-click to set or clear"
-          ondblclick={() => {
-            limitValue = lane.wipLimit === null ? "" : String(lane.wipLimit);
-            editingLimit = true;
-          }}
+          title="{lane.wipLimit === null ? 'no WIP limit' : `WIP limit ${lane.wipLimit}`} — double-click or ⋯ menu to change"
+          role="presentation"
+          ondblclick={startLimit}
         >
           {lane.wipLimit === null ? count : `${count}/${lane.wipLimit}`}
         </span>
@@ -137,15 +162,35 @@
           <button title="lane workflow settings" aria-label="configure {lane.name}" onclick={() => agents.openLane(lane.id)}>⚙</button>
         {/if}
         <button title="collapse lane" aria-label="collapse {lane.name}" onclick={() => board.setLaneCollapsed(lane.id, true)}>«</button>
-        {#if !lane.fixed && index > 0}
-          <button title="move lane left" onclick={() => board.moveLane(lane.id, index - 1)}>‹</button>
-        {/if}
-        {#if !lane.fixed && index < board.lanes.length - 1}
-          <button title="move lane right" onclick={() => board.moveLane(lane.id, index + 1)}>›</button>
-        {/if}
-        {#if !lane.fixed}
-          <button class="danger" title="delete lane" onclick={() => board.removeLane(lane.id)}>✕</button>
-        {/if}
+        <span class="picker-wrap lane-menu">
+          <button
+            type="button"
+            title="more lane actions"
+            aria-label="more actions for {lane.name}"
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            onclick={() => (menuOpen = !menuOpen)}
+          >
+            <Ellipsis size={14} strokeWidth={1.75} />
+          </button>
+          <Dropdown open={menuOpen} onclose={() => (menuOpen = false)}>
+            <div class="picker-list">
+              <button type="button" class="picker-row" role="menuitem" onclick={() => { menuOpen = false; startRename(); }}>rename</button>
+              <button type="button" class="picker-row" role="menuitem" onclick={() => { menuOpen = false; startLimit(); }}>
+                {lane.wipLimit === null ? "set WIP limit" : "change WIP limit"}
+              </button>
+              {#if !lane.fixed && index > 0}
+                <button type="button" class="picker-row" role="menuitem" onclick={() => { menuOpen = false; board.moveLane(lane.id, index - 1); }}>move left</button>
+              {/if}
+              {#if !lane.fixed && index < board.lanes.length - 1}
+                <button type="button" class="picker-row" role="menuitem" onclick={() => { menuOpen = false; board.moveLane(lane.id, index + 1); }}>move right</button>
+              {/if}
+              {#if !lane.fixed}
+                <button type="button" class="picker-row danger" role="menuitem" onclick={() => { menuOpen = false; board.removeLane(lane.id); }}>delete lane</button>
+              {/if}
+            </div>
+          </Dropdown>
+        </span>
       </span>
     </header>
 

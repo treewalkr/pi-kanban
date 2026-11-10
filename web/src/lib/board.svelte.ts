@@ -279,6 +279,9 @@ class BoardStore {
     this.listCollapsed = next;
   }
 
+  /** One-shot request from the palette / lane menu: the lane opens its rename or WIP-limit input. */
+  laneEdit = $state<{ laneId: string; field: "name" | "limit" } | null>(null);
+
   collapsedLanes = $state<Set<string>>(loadCollapsedLanes());
 
   #persistCollapsed(): void {

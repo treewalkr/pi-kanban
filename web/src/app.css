@@ -1656,6 +1656,45 @@ button:focus-visible {
   color: var(--error);
 }
 
+/* the ⋯ menu hangs off its button, not the full lane header; stays visible while open */
+.lane-tools .lane-menu .dropdown {
+  left: auto;
+  right: 0;
+  min-width: 150px;
+}
+
+.lane-tools:has(.lane-menu [aria-expanded="true"]) {
+  opacity: 1;
+}
+
+.lane-tools .lane-menu .picker-row {
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 6px 10px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: left;
+}
+
+.lane-tools .lane-menu .picker-row:last-child {
+  border-bottom: none;
+}
+
+.lane-tools .lane-menu .picker-row:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.lane-tools .lane-menu .picker-row.danger:hover {
+  color: var(--error);
+}
+
 .cards {
   display: flex;
   flex-direction: column;
