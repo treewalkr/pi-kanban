@@ -23,7 +23,7 @@
   import { theme, setTheme } from "./lib/theme.svelte";
   import { notify } from "./lib/notify.svelte";
   import { files } from "./lib/files.svelte";
-  import { Settings, Sun, Moon, CircleSlash, PanelLeft, Menu, Hash, MessagesSquare, Eye, EyeOff, Square } from "@lucide/svelte";
+  import { Settings, Sun, Moon, CircleSlash, PanelLeft, Menu, ListFilter, MessagesSquare, Eye, EyeOff, Square } from "@lucide/svelte";
   import { wheelPan } from "./lib/wheel";
   import { popoverBelow, type PopoverPos } from "./lib/popover";
   import { service, pollServe, restartService } from "./lib/service.svelte";
@@ -205,6 +205,13 @@
     if (agentsWrap && !agentsWrap.contains(e.target as Node)) agentsMenu = false;
   }
 
+  let filterCount = $derived(
+    (board.prioFilter === "high" ? 1 : 0) +
+      (board.blockedOnly ? 1 : 0) +
+      (board.showEmptyLanes ? 1 : 0) +
+      board.tagFilter.length,
+  );
+
   /** the chips row scrolls and the window resizes under a fixed popover — close instead of tracking (48wdj) */
   function closeMenus(): void {
     tagMenu = false;
@@ -290,69 +297,89 @@
       <div class="top-rest">
         <div class="chips" onscroll={closeMenus}>
         <button
-          class:active={board.prioFilter === "high"}
-          onclick={() => (board.prioFilter = board.prioFilter === "high" ? "" : "high")}
-          title="filter high priority"
-        >
-          ▲ high
-        </button>
-        <button
-          class:active={board.blockedOnly}
-          onclick={() => (board.blockedOnly = !board.blockedOnly)}
-          title="filter blocked only"
-        >
-          <CircleSlash size={12} strokeWidth={1.75} /> blocked
-        </button>
-        <button
           class:active={board.waitingOnly}
           onclick={() => (board.waitingOnly = !board.waitingOnly)}
           title="filter cards waiting on you"
         >
           ☉ {board.waitingCount} waiting
         </button>
-        <button
-          class:active={board.showEmptyLanes}
-          onclick={() => (board.showEmptyLanes = !board.showEmptyLanes)}
-          title="show empty lanes"
-          aria-label="show empty lanes"
-        >
-          {#if board.showEmptyLanes}
-            <Eye size={12} strokeWidth={1.75} />
-          {:else}
-            <EyeOff size={12} strokeWidth={1.75} />
-          {/if}
-        </button>
-        {#if board.tags.length > 0}
-          <div class="tag-filter" bind:this={tagWrap}>
-            <button
-              class:active={board.tagFilter.length > 0 || tagMenu}
-              onclick={(e) => {
-                tagMenu = !tagMenu;
-                if (tagMenu) tagPos = popoverBelow(e.currentTarget.getBoundingClientRect(), window.innerWidth, "left");
-              }}
-              title="filter by tag (AND)"
-            >
-              <Hash size={12} strokeWidth={1.75} /> tags{board.tagFilter.length > 0 ? ` ${board.tagFilter.length}` : ""}
-            </button>
-            {#if tagMenu && tagPos}
-              <div class="tag-menu" role="menu" style:top="{tagPos.top}px" style:left="{tagPos.left}px">
-                {#each board.tags as tag (tag)}
-                  <button
-                    class="tag"
-                    class:active={board.tagFilter.includes(tag)}
-                    title="filter tag (AND)"
-                    onclick={() => toggleTag(tag)}
-                  >
-                    #{tag}
-                  </button>
-                {/each}
-                {#if board.tagFilter.length > 0}
-                  <button class="tag-clear" onclick={() => (board.tagFilter = [])}>clear</button>
-                {/if}
+        <div class="tag-filter" bind:this={tagWrap}>
+          <button
+            class:active={filterCount > 0 || tagMenu}
+            onclick={(e) => {
+              tagMenu = !tagMenu;
+              if (tagMenu) tagPos = popoverBelow(e.currentTarget.getBoundingClientRect(), window.innerWidth, "left");
+            }}
+            title="filters — priority, blocked, empty lanes, tags"
+            aria-haspopup="menu"
+            aria-expanded={tagMenu}
+          >
+            <ListFilter size={12} strokeWidth={1.75} /> filters{filterCount > 0 ? ` ${filterCount}` : ""}
+          </button>
+          {#if tagMenu && tagPos}
+            <div class="tag-menu" role="menu" aria-label="filters" style:top="{tagPos.top}px" style:left="{tagPos.left}px">
+              <div class="filter-group">
+                <button
+                  role="menuitemcheckbox"
+                  aria-checked={board.prioFilter === "high"}
+                  class:active={board.prioFilter === "high"}
+                  onclick={() => (board.prioFilter = board.prioFilter === "high" ? "" : "high")}
+                  title="only high priority"
+                >
+                  ▲ high
+                </button>
+                <button
+                  role="menuitemcheckbox"
+                  aria-checked={board.blockedOnly}
+                  class:active={board.blockedOnly}
+                  onclick={() => (board.blockedOnly = !board.blockedOnly)}
+                  title="only blocked cards"
+                >
+                  <CircleSlash size={12} strokeWidth={1.75} /> blocked
+                </button>
+                <button
+                  role="menuitemcheckbox"
+                  aria-checked={board.showEmptyLanes}
+                  class:active={board.showEmptyLanes}
+                  aria-label="show empty lanes"
+                  onclick={() => (board.showEmptyLanes = !board.showEmptyLanes)}
+                  title="show empty lanes"
+                >
+                  {#if board.showEmptyLanes}
+                    <Eye size={12} strokeWidth={1.75} />
+                  {:else}
+                    <EyeOff size={12} strokeWidth={1.75} />
+                  {/if}
+                  empty lanes
+                </button>
               </div>
-            {/if}
-          </div>
-        {/if}
+              {#if board.tags.length > 0}
+                <div class="filter-group">
+                  {#each board.tags as tag (tag)}
+                    <button
+                      class="tag"
+                      class:active={board.tagFilter.includes(tag)}
+                      title="filter tag (AND)"
+                      onclick={() => toggleTag(tag)}
+                    >
+                      #{tag}
+                    </button>
+                  {/each}
+                </div>
+              {/if}
+              {#if filterCount > 0}
+                <button
+                  class="tag-clear"
+                  onclick={() => {
+                    board.prioFilter = "";
+                    board.blockedOnly = false;
+                    board.tagFilter = [];
+                  }}>clear filters</button
+                >
+              {/if}
+            </div>
+          {/if}
+        </div>
         {#if liveSessions.length > 0}
           <div class="agents-filter" bind:this={agentsWrap}>
             <button

@@ -1205,13 +1205,6 @@ button {
     order: 4;
   }
 
-  /* the eye toggle sits out the phone header: the chips row is already at its
-     wrap threshold (stale chip + tags join mid-development and re-wrap), and
-     its persisted state still applies to visibleLanes (board-collapse AC2) */
-  .top .chips button[aria-label="show empty lanes"] {
-    display: none;
-  }
-
   /* task count lives in the sidebar and lane headers at phone widths */
   .meta {
     display: none;
@@ -6400,31 +6393,56 @@ a.dep-chip.gh-link .gh-state {
 }
 
 /* ---------- touch targets ----------
-   DESIGN.md: ≥44px under 640px and on coarse pointers. Icon buttons get the
-   full 44; the scrolling chip row and the tab strip get 40 so the header keeps
-   its rhythm. Placed last so it wins over the 28px hover:none floor above. */
+   DESIGN.md asks 44px under 640px. Sidebar, settings and add-card controls grow
+   for real. The phone header is geometry-locked (48wdj, swk5g AC2), so its
+   controls keep their drawn size and gain an invisible hit-area instead. */
 @media (max-width: 640px), (pointer: coarse) {
-  .theme-toggle,
-  .sidebar-toggle,
-  .settings-close,
   .side-btn,
   .side-btn.icon,
   .foot-btn,
-  .lane-tools button,
-  .view-toggle button {
+  .settings-close {
     min-width: 44px;
     min-height: 44px;
   }
 
-  .chips button,
   .add-card,
-  .collapsed-head,
   .seg-option {
     min-height: 40px;
   }
 
+  .theme-toggle,
+  .sidebar-toggle,
+  .view-toggle button,
+  .chips button,
+  .lane-tools button {
+    position: relative;
+  }
+
+  .theme-toggle::after,
+  .sidebar-toggle::after,
+  .view-toggle button::after,
+  .chips button::after,
+  .lane-tools button::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+
   .search {
-    min-height: 44px;
     font-size: 16px; /* stops iOS focus zoom */
   }
+}
+
+/* filters popover: groups separated by a hairline, stacked, one clear action */
+.tag-menu .filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.tag-menu .filter-group + .filter-group,
+.tag-menu .filter-group + .tag-clear {
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
 }
