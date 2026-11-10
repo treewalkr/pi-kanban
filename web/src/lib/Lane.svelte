@@ -14,6 +14,14 @@
 
   let { lane, index }: { lane: Lane; index: number } = $props();
 
+  /** empty-lane copy; null = say nothing (history lanes) */
+  const EMPTY_HINT: Record<string, string | null> = {
+    waiting: "nothing is waiting on you",
+    backlog: "add one below, or: kanban add \"title\"",
+    done: null,
+    archive: null,
+  };
+
   let composing = $state(false);
   let renaming = $state(false);
   let renameValue = $state("");
@@ -200,6 +208,9 @@
           <CardView {task} />
         </div>
       {/each}
+      {#if count === 0 && !drag.displayTasks(lane.id).length && EMPTY_HINT[lane.id] !== null}
+        <p class="lane-empty">{EMPTY_HINT[lane.id] ?? "drop a card here"}</p>
+      {/if}
     </div>
 
     {#if composing}

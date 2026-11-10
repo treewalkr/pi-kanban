@@ -23,7 +23,7 @@
   import { theme, setTheme } from "./lib/theme.svelte";
   import { notify } from "./lib/notify.svelte";
   import { files } from "./lib/files.svelte";
-  import { Settings, Sun, Moon, CircleSlash, PanelLeft, Menu, ListFilter, MessagesSquare, Eye, EyeOff, Square } from "@lucide/svelte";
+  import { Settings, Sun, Moon, CircleSlash, PanelLeft, Menu, ListFilter, MessagesSquare, X, Eye, EyeOff, Square } from "@lucide/svelte";
   import { wheelPan } from "./lib/wheel";
   import { popoverBelow, type PopoverPos } from "./lib/popover";
   import { service, pollServe, restartService } from "./lib/service.svelte";
@@ -476,7 +476,18 @@
     </header>
 
     {#if board.loading}
-      <div class="state">loading board…</div>
+      <div class="state" role="status" aria-busy="true">
+        <span class="sr-only">loading board…</span>
+        <div class="skeleton-board" aria-hidden="true">
+          {#each [0, 1, 2] as i (i)}
+            <div class="skeleton-lane">
+              <span class="skeleton-bar head"></span>
+              <span class="skeleton-bar"></span>
+              <span class="skeleton-bar short"></span>
+            </div>
+          {/each}
+        </div>
+      </div>
     {:else if board.view === "list"}
       <ListView />
     {:else if board.view === "velocity"}
@@ -522,6 +533,6 @@
   {#if palette.open}<Palette />{/if}
 
   {#if board.error}
-    <button class="error-bar" aria-live="assertive" onclick={() => (board.error = "")} title="click to dismiss">{board.error}</button>
+    <button class="error-bar" aria-live="assertive" onclick={() => (board.error = "")} title="click to dismiss">{board.error} <X size={12} strokeWidth={1.75} aria-hidden="true" /></button>
   {/if}
 </div>

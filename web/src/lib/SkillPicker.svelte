@@ -178,8 +178,8 @@
   }
 
   .skill-chip.unknown {
-    color: #d29922;
-    border-color: color-mix(in srgb, #d29922 40%, var(--border));
+    color: var(--warn);
+    border-color: color-mix(in srgb, var(--warn) 40%, var(--border));
   }
 
   .skill-chip-label {
