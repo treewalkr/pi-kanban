@@ -466,7 +466,7 @@
     overflow: hidden;
     color: var(--text-dim);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -634,7 +634,7 @@
   .provider-label {
     color: var(--text-dim);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -764,7 +764,7 @@
     border-radius: var(--radius-small);
     color: var(--text-dim);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.5;
     white-space: nowrap;
   }

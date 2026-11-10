@@ -495,6 +495,6 @@
   {#if palette.open}<Palette />{/if}
 
   {#if board.error}
-    <button class="error-bar" onclick={() => (board.error = "")} title="dismiss">{board.error}</button>
+    <button class="error-bar" aria-live="assertive" onclick={() => (board.error = "")} title="click to dismiss">{board.error}</button>
   {/if}
 </div>
